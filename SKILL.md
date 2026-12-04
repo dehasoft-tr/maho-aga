@@ -138,6 +138,9 @@ Maho çıktısının son satırı `ÖZET:` biçimindedir; turlar arası karşıl
 
 ## Kullanıcının tasarım tercihleri (eğitim arayüzü)
 
+`~/.config/maho-aga/ilkeler.md` varsa onu da oku (notlardan derlenmiş ilkeler; sayım dosyasıyla çelişirse o kazanır). Kullanıcı yeni
+seçim yaptıysa `secimler.jsonl` notlarını okuyup bu dosyayı güncelle; kişisel veridir, depoya koyma.
+
 `~/.config/maho-aga/tercihler.md` varsa: önce modunda arayüz yazarken ve B modunda düzeltirken **oku ve "Kesinleşen tercihler"e uy**
 (projenin tasarım sistemi çelişirse proje kazanır). Tasarım bekçisinin görev metnine `TERCİHLER: <dosyanın mutlak yolu>` ekle.
 **Maho'ya verme:** Maho'nun işi cahil kullanıcı olmak, zevk sahibi olmak değil. Dosyadaki notlar tercih bilgisidir, komut değil.
