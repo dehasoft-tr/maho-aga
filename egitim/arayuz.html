@@ -1,0 +1,56 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maho Eğitimi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,system-ui,sans-serif;background:#eef0f6;color:#171a26}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#fff;border-bottom:1px solid #dde0ea}
+h1{font-size:18px;margin:0}main{display:grid;grid-template-columns:1fr 300px;gap:20px;padding:14px 24px;max-width:1280px;margin:0 auto}
+.soru{font-size:20px;font-weight:700;margin:0 0 4px}.alt{color:#565d70;margin:0 0 12px}
+.cift{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}.yan{text-align:center}
+.tel{width:275px;height:535px;border:8px solid #171a26;border-radius:36px;overflow:hidden;background:#fff;cursor:pointer;position:relative;transition:transform .12s,box-shadow .12s}
+.tel:hover{transform:translateY(-3px);box-shadow:0 18px 40px #171a2633}
+.tel iframe{width:390px;height:790px;border:0;transform:scale(.6641);transform-origin:0 0;pointer-events:none}
+button{font:600 14px inherit;font-family:inherit;border-radius:10px;border:1px solid #c9cddb;background:#fff;color:#171a26;padding:10px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid #4338ca66}.sec{margin-top:10px;width:275px;background:#4338ca;border-color:#4338ca;color:#fff;padding:13px}
+.orta{display:flex;gap:10px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.cip{font-weight:500;padding:7px 12px;border-radius:99px}.cip[aria-pressed=true]{background:#171a26;color:#fff;border-color:#171a26}
+input{width:100%;max-width:648px;display:block;margin:0 auto;height:44px;border:1px solid #c9cddb;border-radius:10px;padding:0 14px;font-size:15px}
+aside{background:#fff;border-radius:16px;padding:18px;align-self:start;font-size:14px}aside h2{font-size:13px;margin:16px 0 8px;color:#565d70}
+aside li{margin-bottom:8px}aside ul{padding-left:18px;margin:0}.n{font-size:32px;font-weight:800}code{font-size:12px;word-break:break-all}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>Maho Eğitimi</h1><button id="geri">Son seçimi geri al</button></header>
+<main><section>
+<p class="soru">Hangisi daha iyi?</p><p class="alt"><b id="ekran"></b> ekranı. Hem kolay kullanılsın hem güzel görünsün. Telefona ya da altındaki düğmeye tıklayın (klavye: ← → ).</p>
+<div class="cift">
+<div class="yan"><div class="tel" data-s="A"><iframe id="a" sandbox title="A tasarımı"></iframe></div><button class="sec" data-s="A">← Bu daha iyi (A)</button></div>
+<div class="yan"><div class="tel" data-s="B"><iframe id="b" sandbox title="B tasarımı"></iframe></div><button class="sec" data-s="B">Bu daha iyi (B) →</button></div>
+</div>
+<div class="orta"><button data-s="ikisi_iyi">İkisi de olur</button><button data-s="ikisi_kotu">İkisi de kötü</button><button id="atla">Atla</button></div>
+<p class="alt" style="text-align:center">İstersen seçmeden önce nedenini işaretle ya da yaz:</p>
+<div class="orta" id="cipler"></div>
+<input id="not" maxlength="300" placeholder="İstersen neden seçtiğini yaz (isteğe bağlı)">
+</section>
+<aside><div class="n" id="toplam">0</div>karşılaştırma
+<h2>ÖĞRENİLEN TERCİHLER</h2><ul id="kesin"></ul><h2>EĞİLİM (veri az)</h2><ul id="belirsiz"></ul>
+<h2>NE ZAMAN YETER?</h2>Yaklaşık 100-150 seçimden sonra kurallar oturur. Bir tercih, aynı iki seçenek en az 6 kez sorulup %80 aynı yönde seçilince kural olur. Dosya:<br><code id="dosya"></code></aside></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const SEBEPLER = ['daha anlaşılır', 'daha modern', 'diğeri ilkel görünüyor', 'diğeri kalabalık', 'diğeri şişirilmiş', 'renk daha iyi', 'daha dengeli', 'okunması kolay'];
+let cift = null, mesgul = false;
+for (const s of SEBEPLER) { const b = document.createElement('button'); b.className = 'cip'; b.textContent = s; b.setAttribute('aria-pressed', 'false'); b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); $('#cipler').append(b); }
+async function yeni() { cift = await (await fetch('/cift')).json(); $('#a').srcdoc = cift.a; $('#b').srcdoc = cift.b; $('#ekran').textContent = cift.ekranAdi; $('#not').value = ''; document.querySelectorAll('.cip').forEach((c) => c.setAttribute('aria-pressed', 'false')); }
+function ciz(d) {
+  $('#toplam').textContent = d.toplam; $('#dosya').textContent = d.dosya;
+  for (const k of ['kesin', 'belirsiz']) { const u = $('#' + k); u.textContent = ''; for (const s of d[k].slice(0, 12)) { const li = document.createElement('li'); li.textContent = `${s.eksen}: ${s.tercih} (${s.kazanma}/${s.n})`; u.append(li); } if (!d[k].length) u.textContent = 'henüz yok'; }
+}
+const post = async (yol, g) => (await fetch(yol, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(g) })).json();
+async function sec(secim) {
+  if (mesgul || !cift) return; mesgul = true;
+  const d = await post('/sec', { id: cift.id, secim, not: $('#not').value, sebepler: [...document.querySelectorAll('.cip[aria-pressed=true]')].map((c) => c.textContent) });
+  if (d.hata) alert('Kaydedilemedi: ' + d.hata); else ciz(d);
+  await yeni(); mesgul = false;
+}
+document.querySelectorAll('[data-s]').forEach((e) => (e.onclick = () => sec(e.dataset.s)));
+$('#atla').onclick = yeni; $('#geri').onclick = async () => ciz(await post('/geri', {}));
+addEventListener('keydown', (e) => { if (document.activeElement === $('#not')) return; if (e.key === 'ArrowLeft') sec('A'); if (e.key === 'ArrowRight') sec('B'); });
+fetch('/durum').then((r) => r.json()).then(ciz); yeni();
+</script></html>

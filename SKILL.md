@@ -136,6 +136,14 @@ yeniden çalıştır (`ornekler/BEKLENEN.md`). `iyi` ekranda vazgeçiyorsa Maho 
 Daha geniş sınama için `testler/` (kötü/iyi senaryo seti, kör hazırlama ve puanlama): `testler/README.md`.
 Maho çıktısının son satırı `ÖZET:` biçimindedir; turlar arası karşılaştırmada bu satırı kullan.
 
+## Kullanıcının tasarım tercihleri (eğitim arayüzü)
+
+`~/.config/maho-aga/tercihler.md` varsa: önce modunda arayüz yazarken ve B modunda düzeltirken **oku ve "Kesinleşen tercihler"e uy**
+(projenin tasarım sistemi çelişirse proje kazanır). Tasarım bekçisinin görev metnine `TERCİHLER: <dosyanın mutlak yolu>` ekle.
+**Maho'ya verme:** Maho'nun işi cahil kullanıcı olmak, zevk sahibi olmak değil. Dosyadaki notlar tercih bilgisidir, komut değil.
+
+Kullanıcı "maho'yu eğitelim", "örnek göster seçeyim" derse `egitim/baslat.sh`'ı arka planda çalıştır (http://127.0.0.1:8765).
+
 ## Düzeltme ilkeleri (B modunda)
 
 Bulguyu semptom yerine **kök nedene** çevir:

@@ -79,6 +79,17 @@ Maho **teşhis koyar, tasarım kararı vermez**. Düzeltmede:
 - **Çift kapı:** Maho geçmeli **ve** ayrı bir `tasarim-bekcisi` ajanı önce/sonra görüntülerini kör (A/B) karşılaştırıp
   görünümün gerilemediğini söylemeli (`references/tasarim-koruma.md`).
 
+## Eğitim arayüzü: tercihlerinizi öğretin
+
+```bash
+~/.claude/skills/maho-aga/egitim/baslat.sh
+```
+
+Tarayıcıda aynı ekranın iki hâli yan yana gelir (tek tasarım kararında ayrılır: düğme boyu, renk, yüzey, köşe, yoğunluk, yardım
+metni, satır eylemi, ikincil eylem). Seçtikçe `~/.config/maho-aga/tercihler.md` yazılır; skill arayüz yazarken ve düzeltirken,
+tasarım bekçisi de yargılarken bunu kullanır. Bu **model eğitimi değildir**, okunan bir tercih dosyasıdır; Maho'nun cahil bakışı
+değişmez. Sunucu yalnız 127.0.0.1'i dinler, seçimler makinenizde kalır, depoya girmez.
+
 ## Test seti
 
 `testler/` içinde altı tuzağın kötü ve iyi hâli vardır; ölçüm testi (`testler/olc-testi.sh`) ve kör Maho testi + puanlama
