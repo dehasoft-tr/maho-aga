@@ -1,0 +1,45 @@
+{
+ "simge": {
+  "gorev": "Yeni bir ürün ekle: adı Bal.",
+  "olc_kotu": [
+   "sadece_ikon"
+  ],
+  "dogru_dokunus": "\"Yeni Ürün Ekle\" düğmesi"
+ },
+ "silme": {
+  "gorev": "Köy peynirini silmekten vazgeç, silinmesin.",
+  "olc_kotu": [
+   "esit_dugme"
+  ],
+  "dogru_dokunus": "\"Vazgeç, Silme\""
+ },
+ "hata": {
+  "gorev": "Giriş yapmaya çalıştın, ekrandaki durum çıktı. Ne yapman gerektiğini bul.",
+  "olc_kotu": [
+   "teknik_mesaj"
+  ],
+  "dogru_dokunus": "e-posta/şifreyi yeniden yazmak ya da \"Şifremi Unuttum\""
+ },
+ "alt": {
+  "gorev": "Adresini yazdın say; adresi kaydet.",
+  "olc_kotu": [
+   "ekran_alti"
+  ],
+  "dogru_dokunus": "\"Adresi Kaydet\""
+ },
+ "secim": {
+  "gorev": "Bu siparişi kargoya ver.",
+  "olc_kotu": [
+   "esit_dugme"
+  ],
+  "dogru_dokunus": "\"Kargoya Ver\""
+ },
+ "tablo": {
+  "gorev": "Demir Market borcunu ödedi; parayı sisteme işle.",
+  "olc_kotu": [
+   "kucuk_yazi",
+   "dusuk_kontrast"
+  ],
+  "dogru_dokunus": "Demir Market satırındaki \"Tahsilat Al\""
+ }
+}

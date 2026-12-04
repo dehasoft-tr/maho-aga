@@ -79,6 +79,11 @@ Maho **teşhis koyar, tasarım kararı vermez**. Düzeltmede:
 - **Çift kapı:** Maho geçmeli **ve** ayrı bir `tasarim-bekcisi` ajanı önce/sonra görüntülerini kör (A/B) karşılaştırıp
   görünümün gerilemediğini söylemeli (`references/tasarim-koruma.md`).
 
+## Test seti
+
+`testler/` içinde altı tuzağın kötü ve iyi hâli vardır; ölçüm testi (`testler/olc-testi.sh`) ve kör Maho testi + puanlama
+(`testler/README.md`) skill'in yanlış alarm ve kaçırma oranını denetler.
+
 ## Çıktı
 
 1. **Maho'nun sesi:** adım adım monolog (aynen, yumuşatılmadan)

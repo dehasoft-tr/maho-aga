@@ -12,7 +12,8 @@ Maho takılıp ölçüm temizse sorun anlamda ya da düzende (kelime, öncelik);
 | `sadece_ikon` | basılabilir ve yazısız / yalnız simge | "bu resim ne?" |
 | `etiketsiz_alan` | kalıcı etiketi (label) yok, yalnız ipucu yazısı | "ne yazacağımı unuttum" |
 | `yabanci_kelime` | yaygın İngilizce arayüz kelimeleri | "bu kelime ne?" |
-| `ekran_alti` | basılabilir öğe ilk ekranın altında | "bulamadım" |
+| `ekran_alti` | basılabilir öğe ilk ekranın altında ya da yarım kesik | "bulamadım" |
+| `teknik_mesaj` | Error, invalid, validation.x, HTTP 4xx/5xx, null, [object Object] | "bozdum galiba" |
 | `esit_dugme` | aynı üst öğede ≥ 3 aynı görünümlü düğme | "hangisine basayım?" |
 
 Sınırlar (dürüst olun): ölçüm yalnız **DOM'dan** okur; `<canvas>`, görüntü içindeki yazı, arka plan görseli üstündeki yazı ve

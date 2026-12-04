@@ -133,6 +133,9 @@ görüntüsü ya da müşteri verisi koyma; `.maho/` repoya girecekse kullanıc�
 Persona ya da kurallar değiştiyse (`references/persona.md`), `ornekler/kotu.html` ve `ornekler/iyi.html` üzerinde Maho'yu
 yeniden çalıştır (`ornekler/BEKLENEN.md`). `iyi` ekranda vazgeçiyorsa Maho fazla sert, `kotu` ekranda bitiriyorsa fazla hoşgörülü.
 
+Daha geniş sınama için `testler/` (kötü/iyi senaryo seti, kör hazırlama ve puanlama): `testler/README.md`.
+Maho çıktısının son satırı `ÖZET:` biçimindedir; turlar arası karşılaştırmada bu satırı kullan.
+
 ## Düzeltme ilkeleri (B modunda)
 
 Bulguyu semptom yerine **kök nedene** çevir:

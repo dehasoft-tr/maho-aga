@@ -28,6 +28,9 @@ const sonuc = await p.evaluate(async ({ mod, vh, vw, shot }) => {
     const x = Math.max(0, Math.floor(r.left)), y = Math.max(0, Math.floor(r.top));
     const w = Math.min(vw, Math.ceil(r.right)) - x, h = Math.min(vh, Math.ceil(r.bottom)) - y;
     if (w < 4 || h < 4 || r.bottom > vh + 1 || r.right > vw + 1) return null;
+    // Üstü başka bir katmanla (sabit çubuk, pencere) örtülüyse piksel o katmana aittir: DOM arka planına düş.
+    const ust = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (ust && ust !== e && !e.contains(ust) && !ust.contains(e)) return null;
     const d = cx.getImageData(x, y, Math.min(w, 300), Math.min(h, 80)).data, sayac = new Map();
     for (let i = 0; i < d.length; i += 4) {
       if (Math.abs(d[i] - yaz[0]) + Math.abs(d[i + 1] - yaz[1]) + Math.abs(d[i + 2] - yaz[2]) < 60) continue;
@@ -40,7 +43,7 @@ const sonuc = await p.evaluate(async ({ mod, vh, vw, shot }) => {
   const kontrast = (e) => { const yaz = rgb(getComputedStyle(e).color); const a = lum(yaz), c = lum(pikselArka(e, yaz) || arka(e)); const [h, l] = a > c ? [a, c] : [c, a]; return (h + .05) / (l + .05); };
   const etiket = (e) => (e.innerText || e.value || '').trim();
   const kisa = (e) => `<${e.tagName.toLowerCase()}> "${(etiket(e) || e.getAttribute('aria-label') || e.placeholder || '').slice(0, 30)}"`;
-  const bul = { kucuk_hedef: [], kucuk_yazi: [], dusuk_kontrast: [], sadece_ikon: [], etiketsiz_alan: [], yabanci_kelime: [], ekran_alti: [], esit_dugme: [], kirik_gorsel: [], ipucu_dolu_gibi: [] };
+  const bul = { kucuk_hedef: [], kucuk_yazi: [], dusuk_kontrast: [], sadece_ikon: [], etiketsiz_alan: [], yabanci_kelime: [], ekran_alti: [], esit_dugme: [], kirik_gorsel: [], ipucu_dolu_gibi: [], teknik_mesaj: [] };
   const etkin = [...document.querySelectorAll(ETK)].filter(gorunur);
   for (const e of etkin) {
     const r = e.getBoundingClientRect();
@@ -52,7 +55,8 @@ const sonuc = await p.evaluate(async ({ mod, vh, vw, shot }) => {
       if (!(e.labels && e.labels.length) && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby')) bul.etiketsiz_alan.push(`${kisa(e)}: kalıcı etiketi yok${e.placeholder ? ' (yalnız ipucu yazısı)' : ''}`);
     }
     if (e.placeholder && (/^[•●*·.\s]{4,}$/.test(e.placeholder) || /^[\w.+-]+@[\w-]+\.[\w.]+$/.test(e.placeholder) || /^[\d\s().+-]{7,}$/.test(e.placeholder))) bul.ipucu_dolu_gibi.push(`${kisa(e)}: ipucu yazısı gerçek değer gibi ("${e.placeholder}"), kutu dolu sanılır`);
-    if (r.top > vh) bul.ekran_alti.push(`${kisa(e)} ilk ekranın altında`);
+    if (r.top + r.height / 2 > vh) bul.ekran_alti.push(`${kisa(e)} ilk ekranın altında`);
+    else if (r.bottom > vh + 4) bul.ekran_alti.push(`${kisa(e)} ilk ekranda yarım kesiliyor`);
   }
   for (const e of document.querySelectorAll('body *')) {
     if (!gorunur(e)) continue;
@@ -64,6 +68,8 @@ const sonuc = await p.evaluate(async ({ mod, vh, vw, shot }) => {
     const iri = fs >= 24 || (fs >= 18.66 && parseInt(getComputedStyle(e).fontWeight) >= 700); // WCAG: iri yazıda 3:1 yeter
     const esik = iri ? 3 : 4.5;
     if (k < esik - 0.05) bul.dusuk_kontrast.push(`"${kendi.slice(0, 30)}" kontrast ${k.toFixed(1)}:1 (en az ${esik}${iri ? ', iri yazı' : ''})`);
+    const tk = kendi.match(/\b(error|exception|invalid|failed|undefined|null|NaN|stack ?trace|SQLSTATE|validation\.[\w.]+|HTTP ?[45]\d\d)\b|\[object Object\]/i);
+    if (tk) bul.teknik_mesaj.push(`"${kendi.slice(0, 40)}" → teknik dil "${tk[0]}"`);
     const y = kendi.match(YABANCI);
     if (y) bul.yabanci_kelime.push(`"${kendi.slice(0, 30)}" → "${y[0]}"`);
   }
