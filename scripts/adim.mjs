@@ -47,7 +47,17 @@ for (const [i, a] of eylemler.entries()) {
   if (/^<(button|a|summary)/.test(k.dokunulan || "")) { await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.mouse.move(0, 0); await p.waitForTimeout(200); }
   const sonra = await gor();
   k.tepki = Buffer.compare(once, sonra) !== 0 || onceUrl !== p.url();
+  // Alan kutusuna basınca odak o kutudaysa tepki sayılır (kutu zaten odaklıysa görüntü değişmez, ama yazılabilir).
+  if (!k.tepki && /^<(input|textarea|select)/.test(k.dokunulan || '')) {
+    const odakAlan = await p.evaluate(() => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || ''));
+    if (odakAlan) { k.tepki = true; k.not = 'kutu zaten odaklıydı, yazmaya hazır'; }
+  }
   if (p.url() !== onceUrl) k.yeni_url = p.url();
+  // Ekranda beliren uyarı/hata/bildirim metinleri: kısa ya da belirsizse (örn. yalnız "yok") rapora bulgu olur.
+  const mesajlar = await p.evaluate(() => [...document.querySelectorAll('[role=alert],[role=status],[class*=error i],[class*=alert i],[class*=toast i],[class*=invalid i]')]
+    .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+    .map((e) => (e.innerText || '').replace(/\s+/g, ' ').trim()).filter((t) => t && t.length < 300));
+  if (mesajlar.length) k.mesajlar = [...new Set(mesajlar)].slice(0, 4);
   kayit.push(k);
 }
 writeFileSync(out, await gor());

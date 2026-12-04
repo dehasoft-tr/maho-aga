@@ -11,9 +11,12 @@ Platform: <web|mobil|masaüstü> · Görev: "<görev>" · Seviye: <1|2|3> · Tur
 Görev: <BİTTİ|YARIM|VAZGEÇTİ> · Tıklama: <x> (en az <y>) · Tereddüt: <n> · Vazgeçme: <yer|yok>
 
 ## Bulgular → düzeltmeler
-| # | Ağırlık | Sorun | Düzeltme |
-|---|---|---|---|
-| 1 | VAZGEÇTİRİR | ... | ... |
+| # | Ağırlık | Sorun | Yakalayan | Düzeltme |
+|---|---|---|---|---|
+| 1 | VAZGEÇTİRİR | ... | Maho · Ölçüm · İkisi | ... |
+
+`Yakalayan`: yalnız Maho yaşadıysa **Maho** (anlam/düzen sorunu), yalnız kodda ölçüldüyse **Ölçüm** (Maho'ya takılmadı ama gerçek risk),
+ikisi de gördüyse **İkisi** (en güvenilir bulgu).
 
 ## Önceki tura göre (tur ≥ 2)
 <ne düzeldi, ne kaldı, yeni ne çıktı>

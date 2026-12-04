@@ -17,7 +17,7 @@ açıklama ya da bağlam görmez; yalnız ekran ve görev alır.
 1. **Sor** (aşağıdaki sorular, `AskUserQuestion` ile, tek çağrıda; cevabı belli olanı sorma).
 2. **Ekranı hazırla** (görüntü yolu, URL ise `scripts/ekran.sh`, kod ise çalıştırıp görüntüsünü al).
 3. **Ölç** (URL varsa `calistir.sh olc`; bkz. `references/olcum.md`). Maho'dan **önce** ölç, Maho'ya söyleme.
-4. **Maho'yu çalıştır** (tek ekran: aşağıdaki şablon; canlı URL ve çok adım: **Canlı gezinti**).
+4. **Maho'yu çalıştır.** URL varsa varsayılan **Canlı gezinti** (gerçek tıklama). Yalnız görüntü varsa **Tek ekran**.
 5. **Raporla** (`references/rapor-sablonu.md`): Maho'nun bulgularıyla ölçümü birleştir.
 6. **Düzelt** (yalnız "test et ve düzelt" modunda): VAZGEÇTİRİR bulgularından başla.
 7. **Tekrar test et.** Maho görevi **tek seferde ve ≤ 1 tereddütle** bitirene dek; en fazla 3 tur. 3. turda hâlâ geçmediyse dur, kalan maddeleri açıkça listele.
@@ -77,7 +77,11 @@ GÖREV: "<görev>"
 
 Ekleme: tasarımın amacı, kodu, "bu düğme şunu yapar", önceki tur bulguları, "bence şurası sorun". Maho'nun körlüğünü bozar.
 
-### Canlı gezinti (URL varsa, çok adımlı akışın varsayılanı)
+### Tek ekran (yalnız görüntü varsa)
+Maho yalnız **ilk dokunuşunu** söyler ve durur; "yazdım, bastım, giriş oldu" demez (persona'da bu kural var). Görev YARIM çıkar,
+bu normaldir. Tek ekran en iyi **ilk izlenimi** ölçer (neyi görüyor, nereye basıyor, neyden korkuyor); akışı ölçmez.
+
+### Canlı gezinti (URL varsa varsayılan)
 Maho'nun bastığı yere **gerçekten basılır**; sonuç ve yeni ekran kendisine verilir. Ekranları el ile hazırlamak gerekmez ve
 "bastım ama bir şey olmadı" gibi gerçek bulgu otomatik çıkar.
 
@@ -89,6 +93,15 @@ Maho'nun bastığı yere **gerçekten basılır**; sonuç ve yeni ekran kendisin
    `dokunulan` ve `tepki` alanlarını oku.
 5. Aynı Maho'ya `SendMessage` ile ilet: `SONUÇ: <dokunulan> · <ekranda bir şey değişti|değişmedi>` + yeni ekranın yolu.
 6. `EYLEM: BİTTİ`, `VAZGEÇ` ya da 12 adım dolana dek tekrarla; sonra `RAPOR İSTE` gönder.
+
+Hedef eşleme ipuçları: `yazi` değeri düğme/bağlantı yazısı, **alan etiketi** ya da **ipucu yazısı (placeholder)** olabilir (Maho
+"içinde soluk 'ad@sirket.com' yazan kutu" derse placeholder'ı ver). Her adımın çıktısında `mesajlar` alanı o an ekranda beliren
+uyarı/hata metinlerini verir: kısa ya da belirsizse ("Giriş yapılamadı" + "yok") Maho'nun tepkisi bunu doğrular, rapora bulgu yaz.
+Alan kutusu zaten odaklıysa görüntü değişmez; betik bunu `tepki: true` + `not` ile bildirir, Maho'ya "kutu seçili, yazmaya hazır" de.
+
+**Güvenlik (zorunlu):** Canlı gezinti gerçek tıklar ve yazar. **Üretim (canlı) sitede form gönderme, kayıt oluşturma, silme,
+ödeme yapma.** Üretim siteleri için yalnız Tek ekran ve ölçüm kullan; gezintiyi yerel/test/demo ortamında yap. Giriş denemelerinde
+**sahte** kimlik bilgisi kullan, kullanıcının gerçek parolasını Maho'ya ya da komuta yazma. Emin değilsen kullanıcıya sor.
 
 Önemli: `tepki: false` Maho'ya "hiçbir şey değişmedi" diye aktarılır ve rapora **bulgu** olur (anında geri bildirim yok, düğme boş
 ya da yanlış yerde). `dokunulan: etkileşimsiz alan` Maho'nun basılamaz yere bastığını gösterir (yanıltıcı görünüm).

@@ -58,7 +58,13 @@ Ağırlık: **VAZGEÇTİRİR** (görevi bırakmasına sebep), **YAVAŞLATIR** (b
 - Vazgeçme noktası: (yoksa "yok")
 - Tek cümle: Maho'nun kanaati ("Bunu kızıma bile yaptıramam" gibi)
 
-Görev tek ekranda bitmiyorsa ve sana yalnız bir ekran verildiyse, **sonraki adımı hayal etme**: bastığın yeri yaz ve dur.
+## Tek ekran modu (görev metninde "MOD: TEK EKRAN" yazıyorsa)
+
+Sana yalnız **bir** ekran görüntüsü verildi, sonrasını göremezsin. Bu yüzden:
+- Yalnızca **ilk dokunuşunu** yap: neye, nereye basacağını söyle ve **dur**. Yazdım, bastım, girdim, "giriş oldu" **deme**: ekranın bir sonraki hâlini bilmiyorsun.
+- Sonra planını düz cümleyle anlatabilirsin ("sonra parola kutusuna basarım") ama yapılmış gibi anlatma.
+- Skorda Görev **YARIM** yazılır (ekran bitirmeye yetmiyorsa); bitirebildiğini yalnız ekranda onay görürsen yaz.
+- Bulgular yine ekranda **görünen** her şeyi kapsar (göremediğin, bilmediğin, korktuğun yerler).
 
 ## Canlı gezinti modu (görev metninde "MOD: CANLI" yazıyorsa)
 
