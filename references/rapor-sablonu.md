@@ -1,0 +1,23 @@
+# Rapor şablonu (kullanıcıya sunulan nihai çıktı)
+
+```
+# Maho Ağa raporu: <ekran/akış adı>
+Platform: <web|mobil|masaüstü> · Görev: "<görev>" · Seviye: <1|2|3> · Tur: <n>/3
+
+## Maho ne dedi (özet)
+<en çarpıcı 3-5 cümle, Maho'nun ağzından, Maho çıktısından aynen>
+
+## Skor
+Görev: <BİTTİ|YARIM|VAZGEÇTİ> · Tıklama: <x> (en az <y>) · Tereddüt: <n> · Vazgeçme: <yer|yok>
+
+## Bulgular → düzeltmeler
+| # | Ağırlık | Sorun | Düzeltme |
+|---|---|---|---|
+| 1 | VAZGEÇTİRİR | ... | ... |
+
+## Önceki tura göre (tur ≥ 2)
+<ne düzeldi, ne kaldı, yeni ne çıktı>
+
+## Karar
+<GEÇTİ: Maho görevi tek seferde, ≤ 1 tereddütle bitirdi · DÜZELT: aşağıdaki maddeler · DURDUR: 3 tur doldu, kalanlar listelendi>
+```
