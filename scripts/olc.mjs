@@ -63,7 +63,10 @@ const sonuc = await p.evaluate(async ({ mod, vh, vw, shot }) => {
     const kendi = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).map((n) => n.textContent.trim()).join(' ');
     if (!kendi) continue;
     const fs = parseFloat(getComputedStyle(e).fontSize);
-    if (fs < 14) bul.kucuk_yazi.push(`"${kendi.slice(0, 30)}" ${fs}px (en az 14, tercihen 16)`);
+    // İkon üstte, etiket altta kutu düğmede (alt sekme çubuğu gibi) 12px yeter: kutu en az 48x48 ve ikon en az 20px ise.
+    const kutu = e.closest('button,a,[role=button],[role=tab]'), ik = kutu && kutu.querySelector('svg,img');
+    const ikonAlti = !!ik && kutu.getBoundingClientRect().height >= 48 && kutu.getBoundingClientRect().width >= 48 && ik.getBoundingClientRect().height >= 20 && ik.getBoundingClientRect().bottom <= e.getBoundingClientRect().bottom - fs / 2;
+    if (fs < (ikonAlti ? 12 : 14)) bul.kucuk_yazi.push(`"${kendi.slice(0, 30)}" ${fs}px (en az 14, tercihen 16)`);
     const k = kontrast(e);
     const iri = fs >= 24 || (fs >= 18.66 && parseInt(getComputedStyle(e).fontWeight) >= 700); // WCAG: iri yazıda 3:1 yeter
     const esik = iri ? 3 : 4.5;

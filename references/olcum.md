@@ -7,7 +7,7 @@ Maho takılıp ölçüm temizse sorun anlamda ya da düzende (kelime, öncelik);
 | Bulgu | Eşik | Maho'da karşılığı |
 |---|---|---|
 | `kucuk_hedef` | web 36 px, tablet 44, mobil 48 (kısa kenar) | "kalın parmakla basamadım" |
-| `kucuk_yazi` | < 14 px (tercih 16) | "okuyamadım" |
+| `kucuk_yazi` | < 14 px (tercih 16); ikon üstte etiket altta kutu düğmede (≥48 px, ikon ≥20 px) < 12 px | "okuyamadım" |
 | `dusuk_kontrast` | < 4.5:1 | "soluk, görmedim" |
 | `sadece_ikon` | basılabilir ve yazısız / yalnız simge | "bu resim ne?" |
 | `etiketsiz_alan` | kalıcı etiketi (label) yok, yalnız ipucu yazısı | "ne yazacağımı unuttum" |
