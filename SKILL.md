@@ -16,10 +16,12 @@ açıklama ya da bağlam görmez; yalnız ekran ve görev alır.
 
 1. **Sor** (aşağıdaki sorular, `AskUserQuestion` ile, tek çağrıda; cevabı belli olanı sorma).
 2. **Ekranı hazırla** (görüntü yolu, URL ise `scripts/ekran.sh`, kod ise çalıştırıp görüntüsünü al).
-3. **Maho'yu çalıştır** (aşağıdaki şablon).
-4. **Raporla** (`references/rapor-sablonu.md`).
-5. **Düzelt** (yalnız "test et ve düzelt" modunda): VAZGEÇTİRİR bulgularından başla.
-6. **Tekrar test et.** Maho görevi **tek seferde ve ≤ 1 tereddütle** bitirene dek; en fazla 3 tur. 3. turda hâlâ geçmediyse dur, kalan maddeleri açıkça listele.
+3. **Ölç** (URL varsa `calistir.sh olc`; bkz. `references/olcum.md`). Maho'dan **önce** ölç, Maho'ya söyleme.
+4. **Maho'yu çalıştır** (tek ekran: aşağıdaki şablon; canlı URL ve çok adım: **Canlı gezinti**).
+5. **Raporla** (`references/rapor-sablonu.md`): Maho'nun bulgularıyla ölçümü birleştir.
+6. **Düzelt** (yalnız "test et ve düzelt" modunda): VAZGEÇTİRİR bulgularından başla.
+7. **Tekrar test et.** Maho görevi **tek seferde ve ≤ 1 tereddütle** bitirene dek; en fazla 3 tur. 3. turda hâlâ geçmediyse dur, kalan maddeleri açıkça listele.
+8. **Kaydet** (aşağıdaki "Geçmiş"): her turun skorunu proje klasörüne yaz, ilerlemeyi göster.
 
 ## Sorular
 
@@ -30,7 +32,7 @@ Platform, giriş, görev, seviye, mod. Dördünü tek `AskUserQuestion`'da sor; 
 | Platform | Web · Mobil (iOS/Android) · Tablet · Masaüstü/ERP |
 | Girdi | Ekran görüntüsü yolu · Canlı URL (ben çekerim) · Henüz yok, yazacağım (önce modu) |
 | Seviye | 1 Maho (varsayılan) · 2 Hafif · 3 Zor mod (`persona.md`) |
-| Mod | Sadece test et · Test et ve düzelt · Tasarım öncesi kurallar |
+| Mod | Sadece test et · Test et ve düzelt · Tasarım öncesi kurallar · İki tasarımı karşılaştır |
 
 **Görev** açık uçlu sorulur ve en önemlisidir: *"Maho bu ekranda ne yapmaya çalışacak?"* ("fatura kes", "şifreyi sıfırla",
 "siparişi iptal et"). Görev yoksa Maho'ya sorulacak şey yok; "güzel mi?" sorusu geçersizdir. Kullanıcı bilmiyorsa o ekranın
@@ -50,6 +52,11 @@ Tam döngü. Düzeltmeyi kullanıcının kodunda yap; platformun kontrol listesi
 Kod yazmadan önce yalnız platformun kontrol listesini oku ve arayüzü ona göre yaz; ardından kullanıcıya "bitince Maho'ya
 gösterelim mi?" diye tek satır sor. Bu modda Maho çalışmaz.
 
+### D. İki tasarımı karşılaştır (A/B)
+İki ekran (ya da iki sürüm) verilir. **İki ayrı, yeni Maho**, her biri yalnız kendi ekranını görür, aynı görevi yapar. Karşılaştırma
+tek ajana iki ekranı gösterip "hangisi iyi" diye sorarak yapılmaz: ekranı yan yana görünce gerçek kullanımdan sapar.
+Rapor: iki skor yan yana (görev, tıklama, tereddüt, vazgeçme) + ölçüm farkı; kazananı rakamla söyle, fark küçükse "fark yok" de.
+
 ## Maho'yu çalıştırma
 
 `Agent` aracıyla çağır. `maho-aga` ajanı kuruluysa `subagent_type: "maho-aga"`; değilse genel ajan kullan ve ajanın rolünü
@@ -58,20 +65,37 @@ görev metninin başına yaz. Her tur **yeni** ajan (önceki turu hatırlamasın
 Görev metni, bu sırayla ve **yalnız bunlar**:
 
 ```
-<references/persona.md'nin TAMAMI, olduğu gibi>
+KİMLİK VE KURALLAR: <maho-aga skill klasörünün mutlak yolu>/references/persona.md dosyasını Read ile oku ve harfiyen uy.
+Başka hiçbir dosyayı okuma.
 
 SEVİYE: <1|2|3>
 PLATFORM: <web|mobil|tablet|masaüstü>
-EKRAN: <mutlak yol .png>   ← önce Read ile aç
+MOD: <TEK EKRAN|CANLI>
+EKRAN: <mutlak yol .png>   ← Read ile aç
 GÖREV: "<görev>"
-
-Yukarıdaki kurallarla bu işi yapmaya çalış. Çıktı biçimine aynen uy.
 ```
 
 Ekleme: tasarımın amacı, kodu, "bu düğme şunu yapar", önceki tur bulguları, "bence şurası sorun". Maho'nun körlüğünü bozar.
 
-### Çok adımlı akış
-Görev birden çok ekrandan oluşuyorsa (giriş → liste → form → onay), ekranları tek seferde verme: Maho gelecek ekranı
+### Canlı gezinti (URL varsa, çok adımlı akışın varsayılanı)
+Maho'nun bastığı yere **gerçekten basılır**; sonuç ve yeni ekran kendisine verilir. Ekranları el ile hazırlamak gerekmez ve
+"bastım ama bir şey olmadı" gibi gerçek bulgu otomatik çıkar.
+
+1. Başlangıç: `calistir.sh adim <url> <ekran.png> <web|mobil|tablet> '[]'` (seviye 3 ise sonuna `--seviye=3`).
+2. Maho'ya görev metnini ver, `MOD: CANLI` ekle, ekranı ver. Maho **tek adım** atar, son satırı `EYLEM: ...` olur.
+3. Eylemi eşle: yazı verdiyse `{"t":"yazi","v":"<yazı>"}`; yer tarifi verdiyse ekrana bakıp tarif edilen yerin koordinatını seç
+   (`{"t":"nokta","x":..,"y":..}`); Maho'nun söylediğinden başka yere basma; `YAZ` → `{"t":"yaz","v":".."}`; `KAYDIR` → `{"t":"kaydir"}`.
+4. Eylem listesine **ekle** (tüm geçmiş eylemler baştan tekrarlanır) ve `adim` betiğini yeniden çalıştır. Çıktıdaki son adımın
+   `dokunulan` ve `tepki` alanlarını oku.
+5. Aynı Maho'ya `SendMessage` ile ilet: `SONUÇ: <dokunulan> · <ekranda bir şey değişti|değişmedi>` + yeni ekranın yolu.
+6. `EYLEM: BİTTİ`, `VAZGEÇ` ya da 12 adım dolana dek tekrarla; sonra `RAPOR İSTE` gönder.
+
+Önemli: `tepki: false` Maho'ya "hiçbir şey değişmedi" diye aktarılır ve rapora **bulgu** olur (anında geri bildirim yok, düğme boş
+ya da yanlış yerde). `dokunulan: etkileşimsiz alan` Maho'nun basılamaz yere bastığını gösterir (yanıltıcı görünüm).
+Bitti sayılması için ekranda onay işareti görülmüş olmalı; Maho "bitti" dese de ekranda yoksa bunu raporda belirt.
+
+### Çok adımlı akış (yalnız görüntüyle)
+Canlı URL yoksa ve görev birden çok ekrandan oluşuyorsa (giriş → liste → form → onay), ekranları tek seferde verme: Maho gelecek ekranı
 bilmemeli. Birinci ekranı ver; Maho'nun bastığı yeri oku; **doğru yere bastıysa** ona ait sonraki ekranı `SendMessage` ile
 aynı ajana ver (başka yere bastıysa o yerin vereceği ekranı ya da "bir şey olmadı" de). Bir adımda vazgeçerse akış biter.
 Skor: toplam tıklama ve her adımdaki tereddüt.
@@ -79,6 +103,22 @@ Skor: toplam tıklama ve her adımdaki tereddüt.
 ### Kaydırma
 Maho yalnız ilk ekranı görür. Gereken şey ekranın altındaysa ve kaydırma ipucu yoksa Maho'nun "bulamadım" demesi **doğru
 bulgudur**, ekranı değiştirme.
+
+## Geçmiş
+
+Her turdan sonra proje klasöründe `.maho/gecmis.md` dosyasına bir satır ekle (yoksa başlıklarla oluştur):
+
+```
+| Tarih | Ekran/akış | Platform | Görev | Tur | Sonuç | Tıklama | Tereddüt | Ölçüm bulgusu | Not |
+```
+
+Düzeltme turlarında bu tabloyla ilerlemeyi göster ("3 tur: VAZGEÇTİ → YARIM → BİTTİ, tereddüt 5→2→0"). Dosyaya ekran
+görüntüsü ya da müşteri verisi koyma; `.maho/` repoya girecekse kullanıcıya sor.
+
+## Kalibrasyon
+
+Persona ya da kurallar değiştiyse (`references/persona.md`), `ornekler/kotu.html` ve `ornekler/iyi.html` üzerinde Maho'yu
+yeniden çalıştır (`ornekler/BEKLENEN.md`). `iyi` ekranda vazgeçiyorsa Maho fazla sert, `kotu` ekranda bitiriyorsa fazla hoşgörülü.
 
 ## Düzeltme ilkeleri (B modunda)
 

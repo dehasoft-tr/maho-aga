@@ -19,7 +19,7 @@ cd maho-aga && ./kur.sh
 ```
 
 `kur.sh` skill'i `~/.claude/skills/maho-aga` ve ajanı `~/.claude/agents/maho-aga.md` olarak bağlar. Claude Code'u yeniden
-başlatın. Canlı URL'den ekran görüntüsü almak için Node.js 20+ yeterli (Playwright `npx` ile iner); görüntüyü kendiniz verirseniz hiçbir şey gerekmez.
+başlatın. Canlı URL (ekran görüntüsü, ölçüm, gezinti) için Node.js 20+ yeterli; Playwright ve Chromium ilk çalışmada kendiliğinden iner. Görüntüyü kendiniz verirseniz hiçbir şey gerekmez.
 
 ## Kullanım
 
@@ -37,6 +37,7 @@ Skill sorar: platform (web, mobil, tablet, masaüstü/ERP), girdi (görüntü yo
 | Sadece test et | Maho dener, rapor verir |
 | Test et ve düzelt | Düzelt → Maho tekrar dene, görev tek seferde bitene kadar (en çok 3 tur) |
 | Tasarım öncesi kurallar | Kod yazmadan önce platformun basitlik kontrol listesi |
+| İki tasarımı karşılaştır | İki ayrı Maho, aynı görev; skorlar yan yana |
 
 | Seviye | Kim |
 |---|---|
@@ -45,6 +46,30 @@ Skill sorar: platform (web, mobil, tablet, masaüstü/ERP), girdi (görüntü yo
 | 3, Zor mod | Maho + güneş parlaması, titrek el, gözlüksüz |
 
 Çok adımlı akışlarda ekranlar sırayla verilir; Maho gelecek ekranı önceden görmez.
+
+## Canlı gezinti (URL verirseniz)
+
+Maho'nun bastığı yere **gerçekten basılır** (Playwright), sonuç ve yeni ekran kendisine verilir. Çok adımlı akışı el ile ekran
+ekran hazırlamak gerekmez; "bastım, bir şey olmadı" gibi gerçek bulgular kendiliğinden çıkar. Bu tür bir tepkisizlik raporda
+bulgu olur. Seviye 3'te sayfaya bulanıklık ve parlama filtresi uygulanır.
+
+## Ölçüm
+
+Maho'nun yorumunun yanında sayfanın kodundan nesnel bulgular çıkarılır: küçük dokunma hedefi, küçük yazı, düşük kontrast,
+yazısız ikon, etiketsiz alan, yabancı kelime, ekranın altında kalan düğme, eşit görünümlü düğme grubu
+(`references/olcum.md`). Maho takılıp ölçüm temizse sorun anlamda ya da düzende; Maho geçip ölçüm kirliyse risk gerçek kullanıcıda.
+
+```bash
+~/.claude/skills/maho-aga/scripts/calistir.sh olc https://ornek.com mobil
+```
+
+İlk çalıştırmada Playwright ve Chromium kendiliğinden kurulur.
+
+## Geçmiş ve kalibrasyon
+
+Her tur proje klasöründe `.maho/gecmis.md` dosyasına işlenir; düzeltme turlarında ilerleme görünür (VAZGEÇTİ → YARIM → BİTTİ).
+`ornekler/` içindeki bilerek kötü (`kotu.html`) ve iyi (`iyi.html`) ekran, personayı değiştirdikten sonra Maho'nun ne fazla sert
+ne fazla hoşgörülü olduğunu doğrulamak içindir (`ornekler/BEKLENEN.md`).
 
 ## Çıktı
 
@@ -62,7 +87,11 @@ references/web.md         web kontrol listesi
 references/mobil.md       mobil kontrol listesi
 references/masaustu.md    masaüstü / ERP kontrol listesi
 references/rapor-sablonu.md
+references/olcum.md       ölçüm eşikleri ve sınırları
 scripts/ekran.sh          URL'den ilk ekran görüntüsü (web/mobil/tablet)
+scripts/calistir.sh       ölçüm (olc) ve gerçek tıklama (adim) için tek giriş
+scripts/olc.mjs, adim.mjs ölçüm ve canlı gezinti (Playwright)
+ornekler/                 kalibrasyon: kotu.html, iyi.html, BEKLENEN.md
 ```
 
 ## Sınır
