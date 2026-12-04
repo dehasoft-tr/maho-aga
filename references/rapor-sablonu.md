@@ -21,6 +21,9 @@ ikisi de gördüyse **İkisi** (en güvenilir bulgu).
 ## Önceki tura göre (tur ≥ 2)
 <ne düzeldi, ne kaldı, yeni ne çıktı>
 
+## Görsel kalite (düzeltme yapıldıysa)
+Bekçi: <A/B puanları ve sonuç> · Kullanılan basamaklar: <1-6> · Kabul edilip bırakılan bulgular: <liste|yok>
+
 ## Karar
-<GEÇTİ: Maho görevi tek seferde, ≤ 1 tereddütle bitirdi · DÜZELT: aşağıdaki maddeler · DURDUR: 3 tur doldu, kalanlar listelendi>
+<GEÇTİ: Maho görevi tek seferde, ≤ 1 tereddütle bitirdi ve görünüm gerilemedi · DÜZELT: aşağıdaki maddeler · DURDUR: 3 tur doldu, kalanlar listelendi>
 ```

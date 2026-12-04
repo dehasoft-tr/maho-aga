@@ -1,5 +1,7 @@
 # Mobil arayüz (iOS / Android) kontrol listesi
 
+> Bunlar **amaç** listesidir, görünüm tarifi değil. Projenin tasarım diliyle uygula; ilkelleştiren okuma için `tasarim-koruma.md`.
+
 1. **Dokunma hedefi** ≥ 48×48 dp (iOS 44 pt), hedefler arası ≥ 8 dp boşluk. Kalın parmak testi.
 2. **Başparmak bölgesi:** ana eylem ekranın alt yarısında, altta sabit geniş düğme. Üst köşeye ana eylem koyma.
 3. **Alt sekme çubuğu** (en çok 4-5 sekme), her sekmede ikon + yazı. Hamburger menü yok.

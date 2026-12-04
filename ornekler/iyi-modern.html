@@ -1,0 +1,23 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--zemin:#f5f6fa;--kart:#fff;--metin:#171a26;--ikincil:#545b6e;--cizgi:#c9cddb;--marka:#4338ca;--r:12px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--zemin);color:var(--metin)}
+main{max-width:440px;margin:0 auto;padding:20px 16px}
+.geri{display:inline-flex;align-items:center;min-height:48px;padding-right:12px;color:var(--ikincil);text-decoration:none;font-size:16px}
+.kart{background:var(--kart);border-radius:20px;padding:26px 22px;box-shadow:0 1px 2px #171a2610,0 12px 32px #171a2612}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}p{margin:0 0 24px;color:var(--ikincil);font-size:16px;line-height:1.5}
+label{display:block;font-size:16px;font-weight:600;margin-bottom:8px}
+input{width:100%;height:50px;font:inherit;font-size:16px;padding:0 14px;border:1px solid var(--cizgi);border-radius:var(--r);margin-bottom:18px}
+input:focus{outline:3px solid #4338ca33;border-color:var(--marka)}
+button{width:100%;height:52px;margin-top:6px;font:600 17px Inter,system-ui,sans-serif;background:var(--marka);color:#fff;border:0;border-radius:var(--r);cursor:pointer}
+.vazgec{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:6px;color:var(--ikincil);text-decoration:none;font-size:16px}
+.tamam{font-size:22px;font-weight:600;text-align:center;color:#146c43}
+</style><body><main>
+<a class="geri" href="#">← Geri</a>
+<div class="kart" id="k">
+<h1>Fatura Kes</h1><p>Müşterinin adını ve tutarı yazın.</p>
+<label for="m">Müşterinin adı</label><input id="m">
+<label for="t">Tutar (TL)</label><input id="t" inputmode="numeric">
+<button onclick="document.getElementById('k').innerHTML='<div class=tamam>Fatura kesildi ✓</div>'">Faturayı Kes</button>
+<a class="vazgec" href="#">Vazgeç</a>
+</div></main></body></html>

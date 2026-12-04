@@ -1,5 +1,7 @@
 # Masaüstü / ERP / iş uygulaması kontrol listesi
 
+> Bunlar **amaç** listesidir, görünüm tarifi değil. Projenin tasarım diliyle uygula; ilkelleştiren okuma için `tasarim-koruma.md`.
+
 Yoğun ekranlarda (WinForms, WPF, ERP) bile "ilk kez gören biri" işini bitirebilmeli.
 
 1. **Ekranın amacı başlıkta:** "Fatura Kes", "Cari Ekle". Teknik form adı ("frmCariKart") yok.

@@ -19,8 +19,8 @@ açıklama ya da bağlam görmez; yalnız ekran ve görev alır.
 3. **Ölç** (URL varsa `calistir.sh olc`; bkz. `references/olcum.md`). Maho'dan **önce** ölç, Maho'ya söyleme.
 4. **Maho'yu çalıştır.** URL varsa varsayılan **Canlı gezinti** (gerçek tıklama). Yalnız görüntü varsa **Tek ekran**.
 5. **Raporla** (`references/rapor-sablonu.md`): Maho'nun bulgularıyla ölçümü birleştir.
-6. **Düzelt** (yalnız "test et ve düzelt" modunda): VAZGEÇTİRİR bulgularından başla.
-7. **Tekrar test et.** Maho görevi **tek seferde ve ≤ 1 tereddütle** bitirene dek; en fazla 3 tur. 3. turda hâlâ geçmediyse dur, kalan maddeleri açıkça listele.
+6. **Düzelt** (yalnız "test et ve düzelt" modunda): önce `references/tasarim-koruma.md` oku, tasarım dilini çıkar, en az bozan basamaktan başla.
+7. **Çift kapı:** Maho tekrar dener **ve** tasarım bekçisi önce/sonra görüntülerini kör karşılaştırır. Maho görevi **tek seferde ve ≤ 1 tereddütle** bitirip görünüm gerilemeyene dek; en fazla 3 tur. 3. turda hâlâ geçmediyse dur, kalan maddeleri açıkça listele.
 8. **Kaydet** (aşağıdaki "Geçmiş"): her turun skorunu proje klasörüne yaz, ilerlemeyi göster.
 
 ## Sorular
@@ -44,12 +44,12 @@ ana işini kendin öner ve onaylat.
 3., 4. adım; bir tur. Düzeltme yapma, raporu ver.
 
 ### B. Test et ve düzelt
-Tam döngü. Düzeltmeyi kullanıcının kodunda yap; platformun kontrol listesini kullan:
+Tam döngü, `references/tasarim-koruma.md` **zorunlu**. Düzeltmeyi kullanıcının kodunda yap; platformun kontrol listesini kullan:
 `references/web.md`, `references/mobil.md`, `references/masaustu.md`. Her düzeltmeden sonra yeni ekran görüntüsü al
 (URL ise `ekran.sh` ile tekrar). Eski görüntüyle test etme.
 
 ### C. Tasarım öncesi kurallar
-Kod yazmadan önce yalnız platformun kontrol listesini oku ve arayüzü ona göre yaz; ardından kullanıcıya "bitince Maho'ya
+Kod yazmadan önce `references/tasarim-koruma.md` ile platformun kontrol listesini oku. Arayüzü **projenin tasarım diliyle ve güncel bir görsel kaliteyle** yaz; liste en alt sınırdır, görünüm tarifi değil. ardından kullanıcıya "bitince Maho'ya
 gösterelim mi?" diye tek satır sor. Bu modda Maho çalışmaz.
 
 ### D. İki tasarımı karşılaştır (A/B)
@@ -140,8 +140,8 @@ Bulguyu semptom yerine **kök nedene** çevir:
 | Maho'nun dediği | Kök neden | Düzeltme yönü |
 |---|---|---|
 | "Hangisine basayım?" | Eşit ağırlıkta çok seçenek | Tek birincil eylem, kalanı ikincil/gizli |
-| "Bu resim ne?" | İkon tek başına | İkon + yazı |
-| "Bulamadım" | Aşağıda, gizli menüde, hover'da | İlk ekrana, yazılı |
+| "Bu resim ne?" | Belirsiz ikon tek başına | Ana/belirsiz eylemde ikon + yazı |
+| "Bulamadım" | Aşağıda, gizli menüde, yalnız hover'da | Görünür bir yol ekle |
 | "Bu kelime ne?" | Teknik/yabancı dil | Günlük Türkçe |
 | "Bozdum galiba" | Teknik hata mesajı | Ne oldu + ne yapmalı |
 | "Silinirse ne olur?" | Geri dönüşü belirsiz | Net onay + "Vazgeç" |
@@ -149,6 +149,14 @@ Bulguyu semptom yerine **kök nedene** çevir:
 
 Düzeltirken Maho'ya uymak için ürünü **çocuklaştırma**: amaç sade ve net, ama güçlü özellikleri silme; gelişmiş seçenekleri
 katla, kaldırma.
+
+## Tasarım bekçisi (çift kapının ikinci yarısı)
+
+`subagent_type: "tasarim-bekcisi"` (kurulu değilse genel ajan + `agents/tasarim-bekcisi.md` yolunu rol olarak ver). Görev metni
+yalnız: `PLATFORM`, `A: <yol>`, `B: <yol>`. Ayrıntı ve karar kuralı `references/tasarim-koruma.md` bölüm 5. Yeni ekran yazılırken
+(önce modu) eski hâl yoktur; bu kapı projedeki mevcut bir ekranla tutarlılık için isteğe bağlıdır.
+
+Rapora skorun yanına yaz: `Görsel: korundu | iyileşti | gerilemiş` ve değiştirilen merdiven basamakları.
 
 ## Dürüstlük
 

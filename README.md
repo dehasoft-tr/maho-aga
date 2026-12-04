@@ -71,6 +71,14 @@ Her tur proje klasöründe `.maho/gecmis.md` dosyasına işlenir; düzeltme turl
 `ornekler/` içindeki bilerek kötü (`kotu.html`) ve iyi (`iyi.html`) ekran, personayı değiştirdikten sonra Maho'nun ne fazla sert
 ne fazla hoşgörülü olduğunu doğrulamak içindir (`ornekler/BEKLENEN.md`).
 
+## Sadelik ile tasarım kalitesi dengesi
+
+Maho **teşhis koyar, tasarım kararı vermez**. Düzeltmede:
+- Projenin tasarım dili çıkarılır (`calistir.sh stil <url>`) ve yalnız o renk, bileşen ve ölçekle çalışılır.
+- En az bozan basamaktan başlanır: söz → hiyerarşi → okunurluk → gruplama → kademeli açma → düzen (sorularak).
+- **Çift kapı:** Maho geçmeli **ve** ayrı bir `tasarim-bekcisi` ajanı önce/sonra görüntülerini kör (A/B) karşılaştırıp
+  görünümün gerilemediğini söylemeli (`references/tasarim-koruma.md`).
+
 ## Çıktı
 
 1. **Maho'nun sesi:** adım adım monolog (aynen, yumuşatılmadan)
