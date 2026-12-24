@@ -1,6 +1,6 @@
 ---
 name: maho-aga
-description: Arayüzü "köyden gelmiş, teknolojiden uzak" Maho Ağa ile sınar ve en basit kullanıcının bile kullanabileceği hâle getirir. Ekran görüntüsü, canlı URL, form, mobil/web/masaüstü ekranı, UI/UX sadeliği verildiğinde; "maho ağa", "maho ağaya göster", "kullanıcı dostu mu", "sade mi", "en basit kullanıcı testi", "arayüzü sadeleştir" dendiğinde ya da yeni arayüz yazmadan önce basitlik kuralları istendiğinde kullan.
+description: Arayüzü "köyden gelmiş, teknolojiden uzak" Maho Ağa ile sınar ve en basit kullanıcının bile kullanabileceği hâle getirir. Ekran görüntüsü, canlı URL, form, mobil/web/masaüstü ekranı, UI/UX sadeliği verildiğinde; "maho ağa", "maho ağaya göster", "kullanıcı dostu mu", "sade mi", "en basit kullanıcı testi", "arayüzü sadeleştir" dendiğinde ya da yeni arayüz yazmadan önce basitlik kuralları istendiğinde kullan. Sadeleşen/özensiz ekranı güzelleştirmek için ("ercüment", "daha modern yap", "çirkin olmuş", "göze hitap etsin") Ercüment denetimini de çalıştırır.
 ---
 
 # Maho Ağa: en basit kullanıcı testi
@@ -20,7 +20,7 @@ açıklama ya da bağlam görmez; yalnız ekran ve görev alır.
 4. **Maho'yu çalıştır.** URL varsa varsayılan **Canlı gezinti** (gerçek tıklama). Yalnız görüntü varsa **Tek ekran**.
 5. **Raporla** (`references/rapor-sablonu.md`): Maho'nun bulgularıyla ölçümü birleştir.
 6. **Düzelt** (yalnız "test et ve düzelt" modunda): önce `references/tasarim-koruma.md` oku, tasarım dilini çıkar, en az bozan basamaktan başla.
-7. **Çift kapı:** Maho tekrar dener **ve** tasarım bekçisi önce/sonra görüntülerini kör karşılaştırır. Maho görevi **tek seferde ve ≤ 1 tereddütle** bitirip görünüm gerilemeyene dek; en fazla 3 tur. 3. turda hâlâ geçmediyse dur, kalan maddeleri açıkça listele.
+7. **Üçlü kapı:** Maho tekrar dener, tasarım bekçisi önce/sonra görüntülerini kör karşılaştırır **ve Ercüment** (bkz. aşağıda) sonucu `İNCE AYAR` ya da `GÜZEL` verir. Maho görevi **tek seferde ve ≤ 1 tereddütle** bitirip görünüm gerilemeyip Ercüment `KÖTÜ`/`İLKEL` demeyene dek; en fazla 3 tur. 3. turda hâlâ geçmediyse dur, kalan maddeleri açıkça listele.
 8. **Kaydet** (aşağıdaki "Geçmiş"): her turun skorunu proje klasörüne yaz, ilerlemeyi göster.
 
 ## Sorular
@@ -32,7 +32,7 @@ Platform, giriş, görev, seviye, mod. Dördünü tek `AskUserQuestion`'da sor; 
 | Platform | Web · Mobil (iOS/Android) · Tablet · Masaüstü/ERP |
 | Girdi | Ekran görüntüsü yolu · Canlı URL (ben çekerim) · Henüz yok, yazacağım (önce modu) |
 | Seviye | 1 Maho (varsayılan) · 2 Hafif · 3 Zor mod (`persona.md`) |
-| Mod | Sadece test et · Test et ve düzelt · Tasarım öncesi kurallar · İki tasarımı karşılaştır |
+| Mod | Sadece test et · Test et ve düzelt · Tasarım öncesi kurallar · İki tasarımı karşılaştır · Güzelleştir (Ercüment) |
 
 **Görev** açık uçlu sorulur ve en önemlisidir: *"Maho bu ekranda ne yapmaya çalışacak?"* ("fatura kes", "şifreyi sıfırla",
 "siparişi iptal et"). Görev yoksa Maho'ya sorulacak şey yok; "güzel mi?" sorusu geçersizdir. Kullanıcı bilmiyorsa o ekranın
@@ -56,6 +56,11 @@ gösterelim mi?" diye tek satır sor. Bu modda Maho çalışmaz.
 İki ekran (ya da iki sürüm) verilir. **İki ayrı, yeni Maho**, her biri yalnız kendi ekranını görür, aynı görevi yapar. Karşılaştırma
 tek ajana iki ekranı gösterip "hangisi iyi" diye sorarak yapılmaz: ekranı yan yana görünce gerçek kullanımdan sapar.
 Rapor: iki skor yan yana (görev, tıklama, tereddüt, vazgeçme) + ölçüm farkı; kazananı rakamla söyle, fark küçükse "fark yok" de.
+
+### E. Güzelleştir (Ercüment)
+Ekran Maho'ya göre sade ama çirkin/ilkelse ("Maho ağa'nın yaptığı yarrak gibi"). Ercüment ekranı denetler, rakamlı liste verir; sen
+listeyi uygularsın, yeni görüntü alırsın, Maho **ve** bekçi ile doğrularsın (Maho'yu geçiren şey bozulmamalı). Ayrıntı: aşağıda "Ercüment".
+Modern değerler için `references/modern-tasarim.md`. "Test et ve düzelt" modunda Ercüment otomatik son kapıdır; ayrıca sormaya gerek yok.
 
 ## Maho'yu çalıştırma
 
@@ -163,6 +168,29 @@ Bulguyu semptom yerine **kök nedene** çevir:
 
 Düzeltirken Maho'ya uymak için ürünü **çocuklaştırma**: amaç sade ve net, ama güçlü özellikleri silme; gelişmiş seçenekleri
 katla, kaldırma.
+
+## Ercüment (güzellik kapısı)
+
+Maho "anlaşılıyor mu"yu, bekçi "bozulmadı mı"yı ölçer; **"güzel mi"yi ikisi de ölçmez**. Onu Ercüment ölçer: Maho'ya uydurulmuş
+ekrandaki kalın kenarlık, balon köşe, kaba gölge, karışık ikon ve eski kurumsal havayı yakalayıp rakamlı reçete yazar.
+
+`subagent_type: "ercument"` (kurulu değilse genel ajan + `agents/ercument.md` yolunu rol olarak ver; her tur yeni ajan). Görev metni yalnız:
+
+```
+PLATFORM: <web|mobil|tablet|masaüstü>
+EKRAN: <mutlak yol .png>        (A/B ise: A: <yol>  B: <yol>)
+ILKELER: <skill klasörü>/references/modern-tasarim.md
+```
+
+Maho'nun bulgusunu, neyi değiştirdiğini ve "Maho yaptı" bilgisini **verme**; tarafsız baksın. Çıktının son satırı `ÖZET:` biçimindedir.
+Kullanıcı `~/.config/maho-aga/ilkeler.md`/`tercihler.md` yazdıysa yolunu da ver (`TERCİHLER:`); bunlar `modern-tasarim.md` aralıklarının önüne geçer.
+
+Akış: Ercüment listeyi verir → listeyi uygula (**önce `tasarim-koruma.md` bölüm 6**: marka renk/yazı tipi/düzen sabit, yalnız yüzey cilası
+açıktır) → yeni görüntü → Maho tekrar dener + bekçi `önce/sonra` karşılaştırır + Ercüment yeniden puanlar. Ercüment'in "KORUNACAK"
+satırı Maho'yu geçiren şeyleri listeler; cilalarken onlara dokunma. Maho gerilediyse cilayı bir basamak geri al (örn. yazıyı küçültme, ikon yazısını silme).
+İki kapı çelişirse (Ercüment "bunu incelt", Maho "okuyamadım"): dokunma alanı/kontrast Maho'nun, köşe/gölge/ikon biçimi Ercüment'in; kararsızsa iki görüntüyü kullanıcıya göster.
+
+Rapora ekle: `Güzellik: <önce sonuç> → <sonra sonuç> (<puan>/35)` ve uygulanan madde sayısı. Ercüment da bir **tahmindir**; zevk meselesinde kullanıcının tercihi kazanır.
 
 ## Tasarım bekçisi (çift kapının ikinci yarısı)
 

@@ -52,3 +52,14 @@ vermesin (`once.png`/`sonra.png` değil `a.png`/`b.png`; sırayı turdan tura de
 
 Bekçi yeniyi **GERİLEMİŞ** bulursa: değişikliği saydığı kayıplara göre merdivenin daha alt basamağıyla yeniden yap (en fazla 2 kez).
 İki hedef birlikte sağlanamıyorsa iki görüntüyü kullanıcıya göster, kararı o versin.
+
+## 6. Ercüment cilası (güzelleştirme modu) ve bu dosyanın sınırı
+Bölüm 1'deki "yeni gölge/köşe icat etme" **Maho düzeltmeleri** içindir: sadeleştirme tasarım dilini bozmasın. Ercüment (`agents/ercument.md`)
+ise zaten bozulmuş ya da ilkel kalmış yüzeyi toparlar; bu yüzden şunlara izin verilir, ama **yalnız yüzeyde** (köşe, gölge, kenarlık, ikon seti, boşluk, tipografi ağırlığı):
+- Köşe yarıçapını, gölgeyi, kenarlık kalınlığını `references/modern-tasarim.md` aralıklarına çekmek; ekranlar arası tek ölçüye indirmek.
+- İkon setini tek aileye birleştirmek (çizgi kalınlığı, dil), ikon kutusu ölçülerini düzenlemek.
+- Boşluğu 4/8 ölçeğine oturtmak; tipografiyi 3-4 boyuta indirip hiyerarşiyi ağırlıkla kurmak.
+
+Hâlâ **yasak** (kullanıcı açıkça istemedikçe): marka/vurgu rengini değiştirmek, yazı tipi ailesini değiştirmek, düzeni (iki sütun, yan menü, kart yapısı)
+yeniden kurmak, içerik ve yazı eklemek/silmek. Maho'yu geçiren üç şey cilada **korunur**: ana eylemde yazı, ≥44px dokunma alanı, okunur boyut/kontrast.
+Cila sonrası çift kapı yerine **üçlü kapı** (Maho + bekçi + Ercüment) çalışır.

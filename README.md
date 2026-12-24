@@ -21,6 +21,15 @@ cd maho-aga && ./kur.sh
 `kur.sh` skill'i `~/.claude/skills/maho-aga` ve ajanı `~/.claude/agents/maho-aga.md` olarak bağlar. Claude Code'u yeniden
 başlatın. Canlı URL (ekran görüntüsü, ölçüm, gezinti) için Node.js 20+ yeterli; Playwright ve Chromium ilk çalışmada kendiliğinden iner. Görüntüyü kendiniz verirseniz hiçbir şey gerekmez.
 
+## Ercüment: Maho çirkinleştirmesin
+
+Maho ekranı sadeleştirirken ilkelleştirebilir (kocaman düğme, kalın çerçeve, balon köşe, karışık ikon). **Ercüment**
+kıdemli, sabrı az bir tasarımcıdır: ekranı görür, "kardeşim bu kadar da değil" der ve modern, göze hitap eden
+somut değerleri verir (köşe 8-12px, tek yumuşak gölge, tek aile çizgi ikon, 4/8 boşluk, 3-4 boyutlu tipografi). Maho
+"anlaşılıyor mu"yu, tasarım bekçisi "bozulmadı mı"yı, Ercüment "güzel mi"yi ölçer; "test et ve düzelt" üçünü birlikte çalıştırır.
+Marka rengi, yazı tipi ve düzene dokunmaz; Maho'yu geçiren şeyleri (yazılı ana eylem, ≥44px dokunma alanı) korur.
+İlkeler: `references/modern-tasarim.md`.
+
 ## Kullanım
 
 ```
@@ -38,6 +47,7 @@ Skill sorar: platform (web, mobil, tablet, masaüstü/ERP), girdi (görüntü yo
 | Test et ve düzelt | Düzelt → Maho tekrar dene, görev tek seferde bitene kadar (en çok 3 tur) |
 | Tasarım öncesi kurallar | Kod yazmadan önce platformun basitlik kontrol listesi |
 | İki tasarımı karşılaştır | İki ayrı Maho, aynı görev; skorlar yan yana |
+| Güzelleştir (Ercüment) | Ercüment ekranı güzellik açısından denetler, rakamlı reçete verir (köşe, gölge, ikon, boşluk, tipografi); uygulanır, Maho ve bekçiyle doğrulanır |
 
 | Seviye | Kim |
 |---|---|
